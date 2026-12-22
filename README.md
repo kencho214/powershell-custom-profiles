@@ -24,6 +24,17 @@ Import custom-profile.ps1 from your profile.ps1
 Import-Module "${Env:PSCustomScripts}\custom-profile.ps1"
 ```
 
+## Install required tools
+
+`install-tools.ps1` installs every tool the scripts depend on (git, pwsh, gsudo, VS Code, Go, gh, peco, ghq, kubectl, kubectx/kubens, ibmcloud, posh-git, posh-sshell). Tools already present are skipped.
+
+```ps
+.\install-tools.ps1                      # install what is missing
+.\install-tools.ps1 -DryRun              # only show what would be installed
+.\install-tools.ps1 -Skip peco,Go        # exclude tools by name
+.\install-tools.ps1 -IncludeBuildTools   # also VS 2022 Build Tools (large)
+```
+
 ## Check
 
 Launch new PowerShell terminal, then you will see;
